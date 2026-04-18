@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech Support - BABCOCK CODEL & ABU-DLC</title>
+    <meta name="description" content="Official student support assistant for Babcock University CODEL and Ahmadu Bello University DLC.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main class="hero">
+        <div class="hero-content">
+            <div class="badge">Intelligent Support</div>
+            <h1>Empowering Your Educational Journey</h1>
+            <p>Your 24/7 dedicated support assistant for <strong>Babcock University CODEL</strong> and <strong>ABU Distance Learning Centre</strong>.</p>
+            <button class="cta-button" onclick="document.getElementById('chat-widget-button').click()">Chat with Support</button>
+        </div>
+        <div class="hero-visual">
+            <div class="glass-card">
+                <i class="fa-solid fa-graduation-cap header-icon"></i>
+                <h3>Babcock University CODEL</h3>
+                <p>Centre for Open Distance and eLearning</p>
+            </div>
+            <div class="glass-card">
+                <i class="fa-solid fa-university header-icon"></i>
+                <h3>ABU-DLC</h3>
+                <p>Distance Learning Centre</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat Widget -->
+    <button id="chat-widget-button" class="chat-toggle-btn">
+        <i class="fa-solid fa-message"></i>
+    </button>
+
+    <div id="chat-widget-container" class="chat-widget hidden">
+        <div class="chat-header">
+            <div class="header-info">
+                <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                <div>
+                    <h4>Student Support</h4>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+            <button id="close-chat" class="close-btn"><i class="fa-solid fa-times"></i></button>
+        </div>
+        
+        <div id="chat-messages" class="chat-messages">
+            <!-- Messages will be injected here -->
+        </div>
+
+        <div id="chat-input-area" class="chat-input-area hidden">
+            <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+            <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Template for initial form -->
+    <template id="onboarding-form-template">
+        <div class="message bot-message">
+            <div class="bubble">
+                Welcome! I'm your student support assistant. Before I assist you, kindly provide the following so we can follow up with you:
+            </div>
+        </div>
+        <form id="student-details-form" class="student-form">
+            <div class="form-group">
+                <label for="fullName">1. Full Name *</label>
+                <input type="text" id="fullName" required placeholder="e.g. John Doe">
+            </div>
+            <div class="form-group">
+                <label for="email">2. Email Address *</label>
+                <input type="email" id="email" required placeholder="e.g. john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="phone">3. Phone Number *</label>
+                <input type="tel" id="phone" required placeholder="e.g. +234 800 000 0000">
+            </div>
+            <div class="form-group">
+                <label for="institution">4. Institution *</label>
+                <select id="institution" required>
+                    <option value="" disabled selected>Select an institution...</option>
+                    <option value="Babcock University CODEL">Babcock University CODEL</option>
+                    <option value="ABU Distance Learning Centre">ABU Distance Learning Centre</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="enquiry">5. Enquiry Type *</label>
+                <select id="enquiry" required>
+                    <option value="" disabled selected>What is your enquiry about?</option>
+                    <option value="Admissions">Admissions</option>
+                    <option value="Fees">Fees</option>
+                    <option value="Exams">Exams</option>
+                    <option value="Programme Info">Programme Info</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <p class="form-note">All fields are required to proceed.</p>
+            <button type="submit" class="submit-form-btn">Start Chat</button>
+        </form>
+    </template>
+
+    <!-- Markdown Parser & HTML Sanitizer for Bot Messages -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.3/purify.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
